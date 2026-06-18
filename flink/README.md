@@ -48,4 +48,5 @@ select
 - 默认 Batch 模式。
 - 支持多行输入和分号执行。
 - 单条 SQL 执行失败时打印错误并继续会话。
+- 代码保持 Java 8 语法；本地环境会关闭 Flink ClosureCleaner，避免 Java 17+ 运行时触发 JDK 模块反射限制。
 - 暂不实现官方 Flink SQL Client 的历史命令、自动补全、完整会话命令和 Streaming 长跑作业管理。

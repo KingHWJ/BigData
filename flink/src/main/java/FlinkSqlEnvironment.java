@@ -1,3 +1,5 @@
+import org.apache.flink.api.common.ExecutionConfig;
+import org.apache.flink.configuration.PipelineOptions;
 import org.apache.flink.table.api.EnvironmentSettings;
 import org.apache.flink.table.api.TableEnvironment;
 
@@ -20,6 +22,14 @@ public final class FlinkSqlEnvironment {
                 .inBatchMode()
                 .build();
 
-        return TableEnvironment.create(settings);
+        TableEnvironment tableEnvironment = TableEnvironment.create(settings);
+
+        // Flink 1.16 默认会递归清理闭包；在 Java 17+ 下可能触发 JDK 模块反射限制。
+        tableEnvironment.getConfig().set(
+                PipelineOptions.CLOSURE_CLEANER_LEVEL,
+                ExecutionConfig.ClosureCleanerLevel.NONE
+        );
+
+        return tableEnvironment;
     }
 }
