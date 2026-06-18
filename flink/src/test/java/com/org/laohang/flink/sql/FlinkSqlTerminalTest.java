@@ -53,6 +53,22 @@ public class FlinkSqlTerminalTest {
     }
 
     @Test
+    public void runShouldStopWhenExitAppearsAfterCompletedStatement() {
+        List<String> statements = new ArrayList<>();
+        FlinkSqlTerminal terminal = new FlinkSqlTerminal(statements::add);
+
+        terminal.run(
+                new StringReader(
+                        "select upper('abc'); exit;\n" +
+                                "select 'ignored';\n"
+                ),
+                new PrintStream(new ByteArrayOutputStream(), true)
+        );
+
+        Assert.assertEquals(Arrays.asList("select upper('abc')"), statements);
+    }
+
+    @Test
     public void runShouldContinueAfterStatementFailure() throws Exception {
         List<String> statements = new ArrayList<>();
         FlinkSqlTerminal terminal = new FlinkSqlTerminal(statement -> {

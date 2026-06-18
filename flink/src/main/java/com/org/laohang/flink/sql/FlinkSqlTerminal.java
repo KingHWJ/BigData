@@ -47,7 +47,9 @@ public final class FlinkSqlTerminal {
 
                 buffer.append(line).append('\n');
                 SqlStatementSplitter.SplitResult splitResult = SqlStatementSplitter.split(buffer.toString());
-                executeStatements(splitResult, output);
+                if (!executeStatements(splitResult, output)) {
+                    return;
+                }
 
                 buffer.setLength(0);
                 buffer.append(splitResult.getRemainder());
@@ -62,11 +64,11 @@ public final class FlinkSqlTerminal {
         }
     }
 
-    private void executeStatements(SqlStatementSplitter.SplitResult splitResult, PrintStream output) {
+    private boolean executeStatements(SqlStatementSplitter.SplitResult splitResult, PrintStream output) {
         for (String statement : splitResult.getStatements()) {
             if (SqlStatementSplitter.isExitCommand(statement)) {
                 output.println("bye");
-                return;
+                return false;
             }
 
             try {
@@ -75,6 +77,8 @@ public final class FlinkSqlTerminal {
                 output.println("执行失败：" + e.getMessage());
             }
         }
+
+        return true;
     }
 
     private void printPrompt(PrintStream output) {
