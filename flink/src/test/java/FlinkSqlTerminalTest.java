@@ -67,6 +67,25 @@ public class FlinkSqlTerminalTest {
     }
 
     @Test
+    public void runShouldIgnoreInvalidLineBeforeNextSqlStatement() throws Exception {
+        List<String> statements = new ArrayList<>();
+        FlinkSqlTerminal terminal = new FlinkSqlTerminal(statements::add);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        terminal.run(
+                new StringReader(
+                        "1\n" +
+                                "select current_timestamp;\n" +
+                                "exit\n"
+                ),
+                new PrintStream(output, true, StandardCharsets.UTF_8.name())
+        );
+
+        Assert.assertEquals(Arrays.asList("select current_timestamp"), statements);
+        Assert.assertTrue(output.toString(StandardCharsets.UTF_8.name()).contains("忽略无效输入"));
+    }
+
+    @Test
     public void runShouldContinueAfterStatementFailure() throws Exception {
         List<String> statements = new ArrayList<>();
         FlinkSqlTerminal terminal = new FlinkSqlTerminal(statement -> {

@@ -3,11 +3,19 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * SQL 语句拆分器。
+ *
+ * <p>终端按行读取输入，这里负责按字符串外层分号拆出可执行 SQL，并保留未输入完成的尾巴。
+ */
 public final class SqlStatementSplitter {
 
     private SqlStatementSplitter() {
     }
 
+    /**
+     * 按分号拆分 SQL。字符串字面量里的分号不会触发拆分。
+     */
     public static SplitResult split(String sqlText) {
         List<String> statements = new ArrayList<>();
         StringBuilder current = new StringBuilder();
@@ -42,6 +50,9 @@ public final class SqlStatementSplitter {
         return new SplitResult(statements, current.toString().trim());
     }
 
+    /**
+     * 判断是否为终端退出命令，支持带或不带分号。
+     */
     public static boolean isExitCommand(String statement) {
         String normalized = statement.trim();
         if (normalized.endsWith(";")) {
@@ -64,6 +75,7 @@ public final class SqlStatementSplitter {
         private final String remainder;
 
         private SplitResult(List<String> statements, String remainder) {
+            // 对外返回不可变列表，防止调用方误改拆分结果。
             this.statements = Collections.unmodifiableList(new ArrayList<>(statements));
             this.remainder = remainder;
         }
