@@ -1,4 +1,3 @@
-import com.org.laohang.flink.sql.FlinkSqlExecutor;
 import org.junit.Test;
 
 public class FlinkSqlFunctionTest {

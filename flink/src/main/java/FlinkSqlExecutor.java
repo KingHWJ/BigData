@@ -1,5 +1,3 @@
-package com.org.laohang.flink.sql;
-
 import org.apache.flink.table.api.TableEnvironment;
 import org.apache.flink.table.api.TableResult;
 

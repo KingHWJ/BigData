@@ -1,5 +1,3 @@
-package com.org.laohang.flink.sql;
-
 import org.junit.Assert;
 import org.junit.Test;
 

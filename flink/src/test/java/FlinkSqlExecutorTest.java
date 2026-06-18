@@ -1,5 +1,3 @@
-package com.org.laohang.flink.sql;
-
 import org.apache.flink.table.api.TableResult;
 import org.apache.flink.types.Row;
 import org.junit.Assert;

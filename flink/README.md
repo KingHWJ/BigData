@@ -25,7 +25,7 @@ mvn -pl flink exec:java
 也可以显式指定入口类：
 
 ```bash
-mvn -pl flink exec:java -Dexec.mainClass=com.org.laohang.flink.sql.FlinkSqlTerminal
+mvn -pl flink exec:java -Dexec.mainClass=FlinkSqlTerminal
 ```
 
 启动后输入 Flink SQL，以分号结尾执行：

@@ -52,7 +52,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.6.3</version>
                 <configuration>
-                    <mainClass>com.org.laohang.flink.sql.FlinkSqlTerminal</mainClass>
+                    <mainClass>FlinkSqlTerminal</mainClass>
                 </configuration>
             </plugin>
         </plugins>
