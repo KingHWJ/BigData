@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.org.laohang</groupId>
+    <artifactId>center</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>flink</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <hadoop.version>2.8.5</hadoop.version>
+        <hive.version>2.3.8</hive.version>
+        <spark.version>3.2.2</spark.version>
+        <flink.version>1.16.2</flink.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <dependency>
+                <groupId>com.thoughtworks.paranamer</groupId>
+                <artifactId>paranamer</artifactId>
+                <version>2.8</version>
+            </dependency>
+
+
+            <!--        spark on hive-->
+            <dependency>
+                <groupId>org.apache.spark</groupId>
+                <artifactId>spark-core_2.12</artifactId>
+                <version>${spark.version}</version>
+
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.spark</groupId>
+                <artifactId>spark-sql_2.12</artifactId>
+                <version>${spark.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.spark</groupId>
+                <artifactId>spark-hive_2.12</artifactId>
+                <version>${spark.version}</version>
+            </dependency>
+
+            <!--        数栈自定义告警包-->
+            <!-- console工程  -->
+            <!--        <dependency>-->
+            <!--            <groupId>com.dtstack.console</groupId>-->
+            <!--            <artifactId>console-alert-plugin-sdk</artifactId>-->
+            <!--            <version>4.0.0-SNAPSHOT</version>-->
+            <!--        </dependency>-->
+
+            <!--        <dependency>-->
+            <!--            <groupId>com.alibaba</groupId>-->
+            <!--            <artifactId>fastjson</artifactId>-->
+            <!--            <version>1.2.31</version>-->
+            <!--        </dependency>-->
+
+            <!--httpclient-->
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>4.5.12</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.30</version>
+                <scope>provided</scope>
+            </dependency>
+
+
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>1.7.30</version> <!-- 使用最新的版本 -->
+            </dependency>
+
+            <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <version>4.13.2</version>
+                <scope>test</scope>
+            </dependency>
+
+
+            <!--        &lt;!&ndash; Hive JDBC &ndash;&gt;-->
+            <!--        <dependency>-->
+            <!--            <groupId>org.apache.hive</groupId>-->
+            <!--            <artifactId>hive-jdbc</artifactId>-->
+            <!--            <version>${hive.version}</version>-->
+            <!--        </dependency>-->
+
+            <!--&lt;!&ndash;         https://mvnrepository.com/artifact/org.apache.hive/hive-common &ndash;&gt;-->
+            <!--        <dependency>-->
+            <!--            <groupId>org.apache.hive</groupId>-->
+            <!--            <artifactId>hive-common</artifactId>-->
+            <!--            <version>${hive.version}</version>-->
+            <!--        </dependency>-->
+
+            <!--        &lt;!&ndash; https://mvnrepository.com/artifact/org.apache.hive/hive-exec &ndash;&gt;-->
+            <!--        <dependency>-->
+            <!--            <groupId>org.apache.hive</groupId>-->
+            <!--            <artifactId>hive-exec</artifactId>-->
+            <!--            <version>2.1.0</version>-->
+            <!--        </dependency>-->
+
+            <dependency>
+                <groupId>org.apache.flink</groupId>
+                <artifactId>flink-table-planner-loader</artifactId>
+                <version>${flink.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.flink</groupId>
+                <artifactId>flink-table-api-java-bridge</artifactId>
+                <version>${flink.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.flink</groupId>
+                <artifactId>flink-clients</artifactId>
+                <version>${flink.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.flink</groupId>
+                <artifactId>flink-table-runtime</artifactId>
+                <version>${flink.version}</version>
+            </dependency>
+
+
+        </dependencies>
+    </dependencyManagement>
+
+
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <descriptorRefs>
+                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                    </descriptorRefs>
+                    <!--                    <archive>-->
+                    <!--                        <manifest>-->
+                    <!--                            <mainClass>com.jnby.bigdate.shuzhan.udf.Test</mainClass>-->
+                    <!--                        </manifest>-->
+                    <!--                    </archive>-->
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+</project>
